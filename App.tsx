@@ -3,6 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
 import './global.css';
 import { ScreenContent } from '~/components/ScreenContent';
+import { MyContextProvider } from '~/context/AppContext';
 
 // Manter a splash screen visível enquanto carregamos recursos
 SplashScreen.preventAutoHideAsync();
@@ -36,9 +37,9 @@ export default function App() {
   }
 
   return (
-    <>
+    <MyContextProvider>
       <ScreenContent />
       <StatusBar style="light" />
-    </>
+    </MyContextProvider>
   );
 }

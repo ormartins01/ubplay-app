@@ -5,6 +5,12 @@ interface MyContextType {
   updateState: (newState: string) => void;
   isHome: boolean;
   setIsHome: React.Dispatch<React.SetStateAction<boolean>>;
+  isLive: boolean;
+  setIsLive: React.Dispatch<React.SetStateAction<boolean>>;
+  isGrid: boolean;
+  setIsGrid: React.Dispatch<React.SetStateAction<boolean>>;
+  isNews: boolean;
+  setIsNews: React.Dispatch<React.SetStateAction<boolean>>;
   isAboutUs: boolean;
   setIsAboutUs: React.Dispatch<React.SetStateAction<boolean>>;
   isPrograms: boolean;
@@ -21,8 +27,11 @@ interface MyContextProviderProps {
 
 export const MyContextProvider = ({ children }: MyContextProviderProps) => {
   const [isHome, setIsHome] = React.useState(true);
-  const [isAboutUs, setIsAboutUs] = React.useState(false);
+  const [isLive, setIsLive] = React.useState(false);
+  const [isGrid, setIsGrid] = React.useState(false); 11
+  const [isNews, setIsNews] = React.useState(false);
   const [isPrograms, setIsPrograms] = React.useState(false);
+  const [isAboutUs, setIsAboutUs] = React.useState(false);
   const [isModalOpen, setIsModalOpen] = React.useState(false);
   const [state, setState] = useState<string | null>(null);
 
@@ -37,6 +46,12 @@ export const MyContextProvider = ({ children }: MyContextProviderProps) => {
         updateState,
         isHome,
         setIsHome,
+        isLive,
+        setIsLive,
+        isGrid,
+        setIsGrid,
+        isNews,
+        setIsNews,
         isAboutUs,
         setIsAboutUs,
         isPrograms,
