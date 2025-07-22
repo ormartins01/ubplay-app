@@ -16,7 +16,7 @@ const ColorCard: React.FC<ColorCardProps> = ({ colorName, colorClass, descriptio
 
 export const ColorPalette: React.FC = () => {
   return (
-    <View className="p-4">
+    <View className="p-4 pt-16 pb-5 bg-background">
       <Text className="text-2xl font-bold text-foreground mb-6">Paleta de Cores UBPlay</Text>
       
       {/* Cores Principais do UBPlay */}

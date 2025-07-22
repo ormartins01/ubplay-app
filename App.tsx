@@ -1,12 +1,44 @@
 import { StatusBar } from 'expo-status-bar';
+import * as SplashScreen from 'expo-splash-screen';
+import { useEffect, useState } from 'react';
 import './global.css';
-import { UbPlayApp } from '~/UbPlayApp';
+import { ScreenContent } from '~/components/ScreenContent';
+
+// Manter a splash screen visível enquanto carregamos recursos
+SplashScreen.preventAutoHideAsync();
 
 export default function App() {
+  const [appIsReady, setAppIsReady] = useState(false);
+
+  useEffect(() => {
+    async function prepare() {
+      try {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+      } catch (e) {
+        console.warn(e);
+      } finally {
+        setAppIsReady(true);
+      }
+    }
+
+    prepare();
+  }, []);
+
+  useEffect(() => {
+    if (appIsReady) {
+      // Esconder a splash screen quando o app estiver pronto
+      SplashScreen.hideAsync();
+    }
+  }, [appIsReady]);
+
+  if (!appIsReady) {
+    return null; // Manter a splash screen visível
+  }
+
   return (
     <>
-      <UbPlayApp />
-      <StatusBar style="auto" />
+      <ScreenContent />
+      <StatusBar style="light" />
     </>
   );
 }
