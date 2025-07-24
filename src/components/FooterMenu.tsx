@@ -53,20 +53,25 @@ export const FooterMenu = () => {
             <TouchableOpacity
                 onPress={() => handleSetHome()}
                 className="flex-1 items-center py-2">
-                <Ionicons name="home" size={24} color="white" />
-                <Text className="text-white text-xs font-bold mt-1">Início</Text>
+                <Ionicons name="home" size={24} color="white" style={{
+                    fontWeight: isHome ? "bold" : "normal",
+                    color: isHome ? "white" : "#e1e1e1",
+                }} />
+                <Text className="text-white text-sm font-bold mt-1" style={{
+                    fontWeight: isHome ? "bold" : "normal",
+                    color: isHome ? "white" : "#e1e1e1",
+                }}>Início</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
                 onPress={() => handleSetNews()}
                 className="flex-1 items-center py-2">
                 <Ionicons name="newspaper" size={24} color="white" style={{
-                    fontWeight: isHome ? "bold" : "normal",
-                    color: isHome ? "#00178c" : "white",
+                    color: isNews ? "white" : "#e1e1e1",
                 }} />
-                <Text className="text-white text-xs font-bold mt-1" style={{
-                    fontWeight: isHome ? "bold" : "normal",
-                    color: isHome ? "#00178c" : "white",
+                <Text className="text-white text-sm font-bold mt-1" style={{
+                    fontWeight: isNews ? "bold" : "normal",
+                    color: isNews ? "white" : "#e1e1e1",
                 }} >Notícias</Text>
             </TouchableOpacity>
 
@@ -75,9 +80,12 @@ export const FooterMenu = () => {
                 className="flex-1 items-center py-2">
                 <Ionicons name="play-circle" size={24} color="white" style={{
                     fontWeight: isLive ? "bold" : "normal",
-                    color: isLive ? "white" : "--ubplay-blue",
+                    color: isLive ? "white" : "#e1e1e1",
                 }} />
-                <Text className="text-white text-xs font-bold mt-1">Ao Vivo</Text>
+                <Text className="text-white text-sm font-bold mt-1" style={{
+                    fontWeight: isLive ? "bold" : "normal",
+                    color: isLive ? "white" : "#e1e1e1",
+                }}>Ao Vivo</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -85,9 +93,12 @@ export const FooterMenu = () => {
                 className="flex-1 items-center py-2">
                 <MaterialCommunityIcons name="television-classic" size={28} color="white" style={{
                     fontWeight: isPrograms ? "bold" : "normal",
-                    color: isPrograms ? "white" : "--ubplay-blue",
+                    color: isPrograms ? "white" : "#e1e1e1",
                 }} />
-                <Text className="text-white text-xs font-bold mt-1">Programas</Text>
+                <Text className="text-white text-sm font-bold mt-1" style={{
+                    fontWeight: isPrograms ? "bold" : "normal",
+                    color: isPrograms ? "white" : "#e1e1e1",
+                }}>Programas</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -96,14 +107,14 @@ export const FooterMenu = () => {
 
                 <Ionicons name="calendar" size={24} color="white"
                     style={{
-                        fontWeight: isHome ? "bold" : "normal",
-                        color: isHome ? "--ubplay-blue" : "white",
+                        fontWeight: isGrid ? "bold" : "normal",
+                        color: isGrid ? "white" : "#e1e1e1",
                     }}
                 />
-                <Text className="text-white text-xs font-bold mt-1"
+                <Text className="text-white text-sm font-bold mt-1"
                     style={{
-                        fontWeight: isHome ? "bold" : "normal",
-                        color: isHome ? "white" : "gray",
+                        fontWeight: isGrid ? "bold" : "normal",
+                        color: isGrid ? "white" : "#e1e1e1",
                     }}
                 >Grade</Text>
             </TouchableOpacity>
