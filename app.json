@@ -2,31 +2,25 @@
   "expo": {
     "name": "UB Play TV",
     "slug": "ubplay-app",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "web": {
-      "favicon": "./assets/ub-favicon.png"
+      "favicon": "./assets/favicon.png"
     },
     "experiments": {
       "tsconfigPaths": true
     },
     "plugins": ["expo-splash-screen"],
     "orientation": "portrait",
-    "icon": "./assets/ub-icon.png",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#00178c"
+      "image": "./assets/splash.png"
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/splash.png",
-        "backgroundColor": "#00178c"
-      },
       "package": "com.ormartins.ubplayapp"
     }
   }
