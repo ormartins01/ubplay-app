@@ -1,12 +1,13 @@
-import { View, ScrollView } from 'react-native';
-import { FooterMenu } from './FooterMenu';
+import { View, ScrollView, StyleSheet } from 'react-native';
+// Update the import path if FooterMenu is in a different folder, for example:
 import { HeaderMenu } from './HeaderMenu';
-import { Home } from '~/screens/Home';
-import { useAppContext } from '~/context/AppContext';
-import { News } from '~/screens/News';
-import { Live } from '~/screens/Live';
-import { Programs } from '~/screens/Programs';
-import { Grid } from '~/screens/Grid';
+import { useAppContext } from '../context/AppContext';
+import { FooterMenu } from './FooterMenu';
+import { Home } from '../screens/Home';
+import { News } from '../screens/News';
+import { Live } from '../screens/Live';
+import { Programs } from '../screens/Programs';
+import { Grid } from '../screens/Grid';
 
 export const ScreenContent = () => {
 
@@ -14,10 +15,10 @@ export const ScreenContent = () => {
 
 
   return (
-    <View className='flex-1'>
+    <View style={styles.container}>
       <HeaderMenu />
-      <ScrollView className='flex-1 bg-gray-50' contentContainerStyle={{ flexGrow: 1 }}>
-        <View className='flex-1 p-4'>
+      <ScrollView style={styles.scrollView} contentContainerStyle={{ flexGrow: 1 }}>
+        <View style={styles.content}>
           {isHome ? <Home /> : <></>}
           {isNews ? <News /> : <></>}
           {isLive ? <Live /> : <></>}
@@ -28,5 +29,19 @@ export const ScreenContent = () => {
       <FooterMenu />
     </View>
   );
-};
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  scrollView: {
+    flex: 1,
+    backgroundColor: '#f9fafb', // bg-gray-50
+  },
+  content: {
+    flex: 1,
+    padding: 16, // p-4
+  },
+});;
 

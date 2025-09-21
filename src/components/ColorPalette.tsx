@@ -1,128 +1,165 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 
 interface ColorCardProps {
   colorName: string;
-  colorClass: string;
+  backgroundColor: string;
   description?: string;
 }
 
-const ColorCard: React.FC<ColorCardProps> = ({ colorName, colorClass, description }) => (
-  <View className={`p-4 rounded-lg ${colorClass} mb-2`}>
-    <Text className="text-white font-bold">{colorName}</Text>
-    {description && <Text className="text-white/80 text-sm">{description}</Text>}
+const ColorCard: React.FC<ColorCardProps> = ({ colorName, backgroundColor, description }) => (
+  <View style={[styles.colorCard, { backgroundColor }]}>
+    <Text style={styles.colorName}>{colorName}</Text>
+    {description && <Text style={styles.colorDescription}>{description}</Text>}
   </View>
 );
 
 export const ColorPalette: React.FC = () => {
   return (
-    <View className="p-4 pt-16 pb-5 bg-background">
-      <Text className="text-2xl font-bold text-foreground mb-6">Paleta de Cores UBPlay</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>Paleta de Cores UBPlay</Text>
       
       {/* Cores Principais do UBPlay */}
-      <View className="mb-6">
-        <Text className="text-lg font-semibold text-foreground mb-3">Cores Principais</Text>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Cores Principais</Text>
         <ColorCard 
           colorName="UBPlay Blue" 
-          colorClass="bg-ubplay-blue" 
+          backgroundColor="#2563eb" 
           description="Cor principal azul"
         />
         <ColorCard 
           colorName="UBPlay Blue Dark" 
-          colorClass="bg-ubplay-blue-dark" 
+          backgroundColor="#1e3a8a" 
           description="Azul mais escuro"
         />
         <ColorCard 
           colorName="UBPlay Green" 
-          colorClass="bg-ubplay-green" 
+          backgroundColor="#28a745" 
           description="Verde principal"
         />
         <ColorCard 
           colorName="UBPlay Green Light" 
-          colorClass="bg-ubplay-green-light" 
+          backgroundColor="#34d399" 
           description="Verde claro"
         />
         <ColorCard 
           colorName="UBPlay Purple" 
-          colorClass="bg-ubplay-purple" 
+          backgroundColor="#8b5cf6" 
           description="Roxo principal"
         />
         <ColorCard 
           colorName="UBPlay Purple Light" 
-          colorClass="bg-ubplay-purple-light" 
+          backgroundColor="#c4b5fd" 
           description="Roxo claro"
         />
         <ColorCard 
           colorName="UBPlay Orange" 
-          colorClass="bg-ubplay-orange" 
+          backgroundColor="#ea580c" 
           description="Laranja principal"
         />
         <ColorCard 
           colorName="UBPlay Orange Light" 
-          colorClass="bg-ubplay-orange-light" 
+          backgroundColor="#fed7aa" 
           description="Laranja claro"
         />
         <ColorCard 
           colorName="UBPlay Red" 
-          colorClass="bg-ubplay-red" 
+          backgroundColor="#dc3545" 
           description="Vermelho principal"
         />
         <ColorCard 
           colorName="UBPlay Yellow" 
-          colorClass="bg-ubplay-yellow" 
+          backgroundColor="#fbbf24" 
           description="Amarelo principal"
         />
       </View>
 
       {/* Cores de Estado */}
-      <View className="mb-6">
-        <Text className="text-lg font-semibold text-foreground mb-3">Cores de Estado</Text>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Cores de Estado</Text>
         <ColorCard 
           colorName="Success" 
-          colorClass="bg-success" 
+          backgroundColor="#10b981" 
           description="Para ações de sucesso"
         />
         <ColorCard 
           colorName="Warning" 
-          colorClass="bg-warning" 
+          backgroundColor="#f59e0b" 
           description="Para avisos importantes"
         />
         <ColorCard 
           colorName="Info" 
-          colorClass="bg-info" 
+          backgroundColor="#3b82f6" 
           description="Para informações"
         />
         <ColorCard 
           colorName="Error" 
-          colorClass="bg-error" 
+          backgroundColor="#ef4444" 
           description="Para erros e ações destrutivas"
         />
       </View>
 
       {/* Cores do Sistema */}
       <View>
-        <Text className="text-lg font-semibold text-foreground mb-3">Cores do Sistema</Text>
+        <Text style={styles.sectionTitle}>Cores do Sistema</Text>
         <ColorCard 
           colorName="Primary" 
-          colorClass="bg-primary" 
+          backgroundColor="#2563eb" 
           description="Cor primária do tema"
         />
         <ColorCard 
           colorName="Secondary" 
-          colorClass="bg-secondary text-secondary-foreground" 
+          backgroundColor="#64748b" 
           description="Cor secundária"
         />
         <ColorCard 
           colorName="Accent" 
-          colorClass="bg-accent text-accent-foreground" 
+          backgroundColor="#8b5cf6" 
           description="Cor de destaque"
         />
         <ColorCard 
           colorName="Muted" 
-          colorClass="bg-muted text-muted-foreground" 
+          backgroundColor="#f1f5f9" 
           description="Cor para elementos menos importantes"
         />
       </View>
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    padding: 16,
+    paddingTop: 64,
+    paddingBottom: 20,
+    backgroundColor: '#ffffff',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#000000',
+    marginBottom: 24,
+  },
+  section: {
+    marginBottom: 24,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#000000',
+    marginBottom: 12,
+  },
+  colorCard: {
+    padding: 16,
+    borderRadius: 8,
+    marginBottom: 8,
+  },
+  colorName: {
+    color: 'white',
+    fontWeight: 'bold',
+  },
+  colorDescription: {
+    color: 'rgba(255, 255, 255, 0.8)',
+    fontSize: 14,
+  },
+});

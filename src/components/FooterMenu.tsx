@@ -1,7 +1,6 @@
-import { Text, View, TouchableOpacity } from "react-native";
-import { Ionicons } from '@expo/vector-icons';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { useAppContext } from "~/context/AppContext";
+import { Text, View, TouchableOpacity, StyleSheet } from "react-native";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { useAppContext } from "../context/AppContext";
 
 export const FooterMenu = () => {
 
@@ -49,61 +48,61 @@ export const FooterMenu = () => {
 
 
     return (
-        <View className="flex-row justify-around items-center bg-ubplay-green py-2 px-2 border-t border-gray-300 pb-4">
+        <View style={styles.container}>
             <TouchableOpacity
                 onPress={() => handleSetHome()}
-                className="flex-1 items-center py-2">
+                style={styles.button}>
                 <Ionicons name="home" size={24} color="white" style={{
                     fontWeight: isHome ? "bold" : "normal",
                     color: isHome ? "white" : "#e1e1e1",
                 }} />
-                <Text className="text-white text-sm font-bold mt-1" style={{
+                <Text style={[styles.text, {
                     fontWeight: isHome ? "bold" : "normal",
                     color: isHome ? "white" : "#e1e1e1",
-                }}>Início</Text>
+                }]}>Início</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
                 onPress={() => handleSetNews()}
-                className="flex-1 items-center py-2">
+                style={styles.button}>
                 <Ionicons name="newspaper" size={24} color="white" style={{
                     color: isNews ? "white" : "#e1e1e1",
                 }} />
-                <Text className="text-white text-sm font-bold mt-1" style={{
+                <Text style={[styles.text, {
                     fontWeight: isNews ? "bold" : "normal",
                     color: isNews ? "white" : "#e1e1e1",
-                }} >Notícias</Text>
+                }]} >Notícias</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
                 onPress={() => handleSetLive()}
-                className="flex-1 items-center py-2">
+                style={styles.button}>
                 <Ionicons name="play-circle" size={24} color="white" style={{
                     fontWeight: isLive ? "bold" : "normal",
                     color: isLive ? "white" : "#e1e1e1",
                 }} />
-                <Text className="text-white text-sm font-bold mt-1" style={{
+                <Text style={[styles.text, {
                     fontWeight: isLive ? "bold" : "normal",
                     color: isLive ? "white" : "#e1e1e1",
-                }}>Ao Vivo</Text>
+                }]}>Ao Vivo</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
                 onPress={() => handleSetPrograms()}
-                className="flex-1 items-center py-2">
+                style={styles.button}>
                 <MaterialCommunityIcons name="television-classic" size={28} color="white" style={{
                     fontWeight: isPrograms ? "bold" : "normal",
                     color: isPrograms ? "white" : "#e1e1e1",
                 }} />
-                <Text className="text-white text-sm font-bold mt-1" style={{
+                <Text style={[styles.text, {
                     fontWeight: isPrograms ? "bold" : "normal",
                     color: isPrograms ? "white" : "#e1e1e1",
-                }}>Programas</Text>
+                }]}>Programas</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
                 onPress={() => handleSetGrid()}
-                className="flex-1 items-center py-2">
+                style={styles.button}>
 
                 <Ionicons name="calendar" size={24} color="white"
                     style={{
@@ -111,15 +110,39 @@ export const FooterMenu = () => {
                         color: isGrid ? "white" : "#e1e1e1",
                     }}
                 />
-                <Text className="text-white text-sm font-bold mt-1"
-                    style={{
-                        fontWeight: isGrid ? "bold" : "normal",
-                        color: isGrid ? "white" : "#e1e1e1",
-                    }}
+                <Text style={[styles.text, {
+                    fontWeight: isGrid ? "bold" : "normal",
+                    color: isGrid ? "white" : "#e1e1e1",
+                }]}
                 >Grade</Text>
             </TouchableOpacity>
 
         </View>
     );
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+        alignItems: 'center',
+        backgroundColor: '#28a745', // ubplay-green equivalent
+        paddingVertical: 8,
+        paddingHorizontal: 8,
+        borderTopWidth: 1,
+        borderTopColor: '#d1d5db', // gray-300 equivalent
+        paddingBottom: 16,
+    },
+    button: {
+        flex: 1,
+        alignItems: 'center',
+        paddingVertical: 8,
+    },
+    text: {
+        color: 'white',
+        fontSize: 14,
+        fontWeight: 'bold',
+        marginTop: 4,
+    },
+});
 
