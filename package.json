@@ -1,6 +1,6 @@
 {
   "name": "ubplay-app",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "scripts": {
     "android": "expo run:android",
     "ios": "expo run:ios",
@@ -11,31 +11,33 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "@expo/vector-icons": "^14.1.0",
+    "@expo/vector-icons": "^15.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "expo": "^53.0.20",
-    "expo-splash-screen": "^0.30.10",
-    "expo-status-bar": "~2.2.3",
+    "expo": "^54.0.30",
+    "expo-splash-screen": "~31.0.13",
+    "expo-status-bar": "~3.0.9",
     "lucide-react": "^0.525.0",
-    "nativewind": "latest",
-    "react": "19.0.0",
-    "react-native": "0.79.5",
-    "react-native-reanimated": "~3.17.4",
-    "react-native-safe-area-context": "5.4.0",
+    "nativewind": "^4.2.1",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-reanimated": "~4.1.1",
+    "react-native-safe-area-context": "~5.6.0",
+    "tailwind": "^2.3.1",
     "tailwind-merge": "^3.3.1",
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
-    "@types/react": "~19.0.10",
+    "@types/react": "~19.1.10",
+    "babel-preset-expo": "^54.0.9",
     "eslint": "^9.25.1",
-    "eslint-config-expo": "^9.2.0",
+    "eslint-config-expo": "~10.0.0",
     "eslint-config-prettier": "^10.1.2",
     "prettier": "^3.2.5",
     "prettier-plugin-tailwindcss": "^0.5.11",
     "tailwindcss": "^3.4.0",
-    "typescript": "~5.8.3"
+    "typescript": "~5.9.2"
   },
   "main": "node_modules/expo/AppEntry.js",
   "private": true
