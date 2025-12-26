@@ -1,6 +1,7 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+// Arquivo de utilitários para o projeto
+// Adicione suas funções utilitárias aqui
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+export function formatDate(date: Date): string {
+  return date.toLocaleDateString('pt-BR');
 }
+

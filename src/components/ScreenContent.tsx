@@ -1,4 +1,4 @@
-import { View, ScrollView } from 'react-native';
+import { View, ScrollView, StyleSheet } from 'react-native';
 import { FooterMenu } from './FooterMenu';
 import { HeaderMenu } from './HeaderMenu';
 import { Home } from '~/screens/Home';
@@ -7,6 +7,7 @@ import { News } from '~/screens/News';
 import { Live } from '~/screens/Live';
 import { Programs } from '~/screens/Programs';
 import { Grid } from '~/screens/Grid';
+import { Colors } from '~/constants/colors';
 
 export const ScreenContent = () => {
 
@@ -14,10 +15,10 @@ export const ScreenContent = () => {
 
 
   return (
-    <View className='flex-1'>
+    <View style={styles.container}>
       <HeaderMenu />
-      <ScrollView className='flex-1 bg-gray-50' contentContainerStyle={{ flexGrow: 1 }}>
-        <View className='flex-1 p-4'>
+      <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContent}>
+        <View style={styles.content}>
           {isHome ? <Home /> : <></>}
           {isNews ? <News /> : <></>}
           {isLive ? <Live /> : <></>}
@@ -29,4 +30,21 @@ export const ScreenContent = () => {
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  scrollView: {
+    flex: 1,
+    backgroundColor: Colors.gray50,
+  },
+  scrollViewContent: {
+    flexGrow: 1,
+  },
+  content: {
+    flex: 1,
+    padding: 16,
+  },
+});
 

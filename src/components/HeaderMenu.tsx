@@ -1,13 +1,14 @@
-import { Image, Text, TouchableOpacity, View } from "react-native";
+import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 import UBLogoName from "../../assets/ubplay-logo-name-2.png";
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Colors } from '~/constants/colors';
 
 export const HeaderMenu = () => {
     return (
-        <View className="flex flex-row justify-between items-center bg-ubplay-blue-dark shadow-md w-full pt-12 pb-4 px-8">
+        <View style={styles.container}>
             <Image
                 source={UBLogoName}
-                className="h-12 w-28"
+                style={styles.logo}
                 resizeMode="contain"
             />
 
@@ -23,4 +24,26 @@ export const HeaderMenu = () => {
 
     );
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        backgroundColor: Colors.ubplayBlueDark,
+        width: '100%',
+        paddingTop: 48,
+        paddingBottom: 16,
+        paddingHorizontal: 32,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.25,
+        shadowRadius: 3.84,
+        elevation: 5,
+    },
+    logo: {
+        height: 48,
+        width: 112,
+    },
+});
 
