@@ -1,8 +1,13 @@
 import React, { createContext, useState, ReactNode, useContext } from "react";
 
+type ScreenType = 'home' | 'news' | 'live' | 'programs' | 'grid' | null;
+
 interface MyContextType {
   state: string | null;
   updateState: (newState: string) => void;
+  currentScreen: ScreenType;
+  previousScreen: ScreenType;
+  navigateToScreen: (screen: ScreenType) => void;
   isHome: boolean;
   setIsHome: React.Dispatch<React.SetStateAction<boolean>>;
   isAboutUs: boolean;
@@ -33,7 +38,9 @@ export const MyContextProvider = ({ children }: MyContextProviderProps) => {
   const [isLive, setIsLive] = React.useState(false);
   const [isGrid, setIsGrid] = React.useState(false);
   const [isNews, setIsNews] = React.useState(false);
-
+  
+  const [currentScreen, setCurrentScreen] = React.useState<ScreenType>('home');
+  const [previousScreen, setPreviousScreen] = React.useState<ScreenType>(null);
 
   const [state, setState] = useState<string | null>(null);
 
@@ -41,11 +48,46 @@ export const MyContextProvider = ({ children }: MyContextProviderProps) => {
     setState(newState);
   };
 
+  const navigateToScreen = (screen: ScreenType) => {
+    // Desativa todas as telas
+    setIsHome(false);
+    setIsNews(false);
+    setIsLive(false);
+    setIsPrograms(false);
+    setIsGrid(false);
+
+    // Armazena a tela anterior
+    setPreviousScreen(currentScreen);
+    setCurrentScreen(screen);
+
+    // Ativa a tela desejada
+    switch (screen) {
+      case 'home':
+        setIsHome(true);
+        break;
+      case 'news':
+        setIsNews(true);
+        break;
+      case 'live':
+        setIsLive(true);
+        break;
+      case 'programs':
+        setIsPrograms(true);
+        break;
+      case 'grid':
+        setIsGrid(true);
+        break;
+    }
+  };
+
   return (
     <MyContext.Provider
       value={{
         state,
         updateState,
+        currentScreen,
+        previousScreen,
+        navigateToScreen,
         isHome,
         setIsHome,
         isLive,

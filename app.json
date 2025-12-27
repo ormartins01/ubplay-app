@@ -2,7 +2,7 @@
   "expo": {
     "name": "UB Play TV",
     "slug": "ubplay-app",
-    "version": "1.0.1",
+    "version": "0.0.1",
     "web": {
       "favicon": "./assets/favicon.png"
     },
@@ -11,7 +11,7 @@
     },
     "plugins": ["expo-splash-screen"],
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icon-ubplay.png",
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png"

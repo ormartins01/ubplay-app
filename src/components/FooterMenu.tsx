@@ -6,46 +6,26 @@ import { Colors } from '~/constants/colors';
 
 export const FooterMenu = () => {
 
-    const { isHome, setIsHome, isLive, setIsLive, isGrid, setIsGrid, isPrograms, setIsPrograms, isNews, setIsNews } = useAppContext();
+    const { isHome, isLive, isGrid, isPrograms, isNews, navigateToScreen } = useAppContext();
 
     const handleSetHome = () => {
-        setIsHome(true);
-        setIsLive(false);
-        setIsPrograms(false);
-        setIsGrid(false);
-        setIsNews(false);
+        navigateToScreen('home');
     };
 
     const handleSetNews = () => {
-        setIsHome(false);
-        setIsLive(false);
-        setIsPrograms(false);
-        setIsGrid(false);
-        setIsNews(true);
+        navigateToScreen('news');
     }
 
     const handleSetLive = () => {
-        setIsHome(false);
-        setIsGrid(false);
-        setIsLive(true);
-        setIsPrograms(false);
-        setIsNews(false);
+        navigateToScreen('live');
     };
 
     const handleSetPrograms = () => {
-        setIsHome(false);
-        setIsNews(false);
-        setIsLive(false);
-        setIsPrograms(true);
-        setIsGrid(false);
+        navigateToScreen('programs');
     };
 
     const handleSetGrid = () => {
-        setIsHome(false);
-        setIsLive(false);
-        setIsPrograms(false);
-        setIsNews(false);
-        setIsGrid(true);
+        navigateToScreen('grid');
     };
 
 
