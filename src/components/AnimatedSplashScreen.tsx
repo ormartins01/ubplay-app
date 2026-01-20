@@ -51,7 +51,7 @@ export const AnimatedSplashScreen: React.FC<AnimatedSplashScreenProps> = ({ onFi
       ]).start(() => {
         onFinish();
       });
-    }, 3500);
+    }, 3000);
 
     return () => clearTimeout(timer);
   }, [fadeAnim, scaleAnim, onFinish]);
