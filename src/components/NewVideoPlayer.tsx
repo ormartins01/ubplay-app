@@ -1,32 +1,39 @@
-import React, { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { StyleSheet, View, AppState, AppStateStatus, Image, ActivityIndicator, Dimensions, TouchableOpacity, Text, TouchableWithoutFeedback } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  AppState,
+  AppStateStatus,
+  Image,
+  ActivityIndicator,
+  Dimensions,
+  TouchableOpacity,
+  Text,
+  TouchableWithoutFeedback,
+} from 'react-native';
 import { useKeepAwake } from 'expo-keep-awake';
+import { Colors } from '~/constants/colors';
 
-const videoSource =
-  "https://tv03.zas.media:1936/ubplay/ubplay/playlist.m3u8";
+export const videoSource = 'https://tv03.zas.media:1936/ubplay/ubplay/playlist.m3u8';
 
 const { width: screenWidth } = Dimensions.get('window');
 
 export default function NewVideoPlayer() {
-  const [key, setKey] = useState(0);
-  const [shouldRecreatePlayer, setShouldRecreatePlayer] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showControls, setShowControls] = useState(true);
   const appStateRef = useRef(AppState.currentState);
-  const playerRef = useRef<any>(null);
+  const playerRef = useRef<ReturnType<typeof useVideoPlayer> | null>(null);
   const hideTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   useKeepAwake();
 
-  // Define antes de qualquer uso
   const scheduleHideControls = (delay = 2000) => {
     if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     hideTimerRef.current = setTimeout(() => setShowControls(false), delay);
   };
 
-  // Controla o loading inicial por 3 segundos
   useEffect(() => {
     const loadingTimer = setTimeout(() => {
       setIsLoading(false);
@@ -35,57 +42,45 @@ export default function NewVideoPlayer() {
     return () => clearTimeout(loadingTimer);
   }, []);
 
-  // Detecta mudanças no estado do app (não recria mais o player ao voltar)
   useEffect(() => {
     const handleAppStateChange = (nextAppState: AppStateStatus) => {
-      if (appStateRef.current.match(/inactive|background/) && nextAppState === 'active') {
-        // Apenas retoma a reprodução e mostra controles brevemente
-        try {
-          playerRef.current?.play?.();
-        } catch (e) {
-          // ignore
-        }
+      const previousState = appStateRef.current;
+      appStateRef.current = nextAppState;
+      if (previousState.match(/inactive|background/) && nextAppState === 'active') {
         setShowControls(true);
         scheduleHideControls();
+        try {
+          playerRef.current?.play();
+        } catch {
+          return;
+        }
       }
-      appStateRef.current = nextAppState;
     };
 
     const subscription = AppState.addEventListener('change', handleAppStateChange);
     return () => subscription?.remove();
   }, []);
 
-  const player = useVideoPlayer(videoSource, player => {
+  const player = useVideoPlayer(videoSource, (player) => {
     playerRef.current = player;
     player.muted = false;
     player.volume = 0.6;
     player.audioMixingMode = 'duckOthers';
     player.play();
     setIsPlaying(true);
-    // mostra controles inicialmente e programa auto-hide
     setShowControls(true);
     scheduleHideControls();
   });
 
-  // limpar timer ao desmontar
   useEffect(() => {
     return () => {
       if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     };
   }, []);
 
-  // tocar na área do vídeo revela controles e agenda ocultar novamente
   const handleTapVideo = () => {
     setShowControls(true);
     scheduleHideControls();
-  };
-
-  const handleReload = () => {
-    setKey(prevKey => prevKey + 1);
-    setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 3000);
   };
 
   const handlePlayPause = () => {
@@ -98,7 +93,6 @@ export default function NewVideoPlayer() {
         playerRef.current.play();
         setIsPlaying(true);
       }
-      // sempre mostrar feedback breve e ocultar depois
       setShowControls(true);
       scheduleHideControls();
     } catch (e) {
@@ -106,12 +100,6 @@ export default function NewVideoPlayer() {
     }
   };
 
-  // Se estiver recriando o player, não renderiza nada temporariamente
-  if (shouldRecreatePlayer) {
-    return <View style={styles.contentContainer} />;
-  }
-
-  // Tela de loading com banner da TVCI
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
@@ -123,7 +111,7 @@ export default function NewVideoPlayer() {
         <View style={styles.loadingIndicatorContainer}>
           <ActivityIndicator
             size="large"
-            color="#0066CC"
+            color={Colors.brandLime}
             style={styles.loadingIndicator}
           />
         </View>
@@ -135,8 +123,7 @@ export default function NewVideoPlayer() {
     <View style={styles.videoWrapper}>
       <TouchableWithoutFeedback onPress={handleTapVideo}>
         <View style={styles.videoContainer}>
-          <VideoView 
-            key={key}
+          <VideoView
             style={styles.video}
             player={player}
             nativeControls={false}
@@ -144,10 +131,12 @@ export default function NewVideoPlayer() {
             startsPictureInPictureAutomatically
           />
 
-          {/* Overlay central de controles com auto-ocultação */}
           {showControls && (
             <View style={styles.centerControlsOverlay} pointerEvents="box-none">
-              <TouchableOpacity style={styles.centerControlButton} onPress={handlePlayPause} activeOpacity={0.7}>
+              <TouchableOpacity
+                style={styles.centerControlButton}
+                onPress={handlePlayPause}
+                activeOpacity={0.7}>
                 <Text style={styles.centerControlText}>{isPlaying ? '⏸︎' : '▶︎'}</Text>
               </TouchableOpacity>
             </View>
@@ -159,34 +148,22 @@ export default function NewVideoPlayer() {
 }
 
 const styles = StyleSheet.create({
-  scrollContainer: {
-    flex: 1,
-    width: "100%",
-  },
-  contentContainer: {
-    width: "96%",
-    flex: 1,
-    flexDirection: "column",
-    alignItems: "center",
-    alignSelf: "center",
-  },
   videoWrapper: {
-    width: "60%",
-    alignItems: "center",
+    width: '60%',
+    alignItems: 'center',
   },
   videoContainer: {
-    width: "100%",
-    alignItems: "center",
-    // garante posição relativa para overlay absoluto
+    width: '100%',
+    alignItems: 'center',
     position: 'relative',
   },
   loadingContainer: {
-    width: "96%",
+    width: '96%',
     flex: 1,
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#000",
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.mediaBackground,
   },
   logo: {
     width: screenWidth - 13,
@@ -194,16 +171,13 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   loadingIndicatorContainer: {
-    position: "absolute",
-    bottom: "15%",
-    alignItems: "center",
-    justifyContent: "center",
+    position: 'absolute',
+    bottom: '15%',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   loadingIndicator: {
     transform: [{ scale: 1 }],
-  },
-  heading: {
-    fontSize: 20,
   },
   video: {
     marginTop: 16,
@@ -217,19 +191,18 @@ const styles = StyleSheet.create({
     top: 16,
     left: 0,
     right: 0,
-    // altura igual à altura do vídeo 16:9 baseado na largura usada
     height: 386 / (16 / 9),
     alignItems: 'center',
     justifyContent: 'center',
   },
   centerControlButton: {
-    backgroundColor: 'rgba(0,0,0,0.35)',
+    backgroundColor: Colors.mediaOverlay,
     paddingHorizontal: 22,
     paddingVertical: 12,
     borderRadius: 36,
   },
   centerControlText: {
-    color: '#fff',
+    color: Colors.surface,
     fontSize: 20,
     fontWeight: '700',
   },

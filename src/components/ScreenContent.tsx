@@ -1,4 +1,5 @@
-import { View, ScrollView, StyleSheet } from 'react-native';
+import { useEffect, useState } from 'react';
+import { AccessibilityInfo, View, ScrollView, StyleSheet } from 'react-native';
 import { FooterMenu } from './FooterMenu';
 import { HeaderMenu } from './HeaderMenu';
 import { AnimatedScreenTransition } from './AnimatedScreenTransition';
@@ -8,46 +9,57 @@ import { News } from '~/screens/News';
 import { Live } from '~/screens/Live';
 import { Programs } from '~/screens/Programs';
 import { Grid } from '~/screens/Grid';
+import { Privacy } from '~/screens/Privacy';
+import { Social } from '~/screens/Social';
 import { Colors } from '~/constants/colors';
 
+const screens = {
+  home: Home,
+  news: News,
+  live: Live,
+  programs: Programs,
+  grid: Grid,
+  privacy: Privacy,
+  social: Social,
+};
+const screenOrder = Object.keys(screens);
+
 export const ScreenContent = () => {
+  const { currentScreen, previousScreen } = useAppContext();
+  const [reduceMotion, setReduceMotion] = useState(true);
 
-  const { isHome, isLive, isPrograms, isGrid, isNews, currentScreen, previousScreen } = useAppContext();
+  useEffect(() => {
+    let active = true;
+    const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduceMotion);
+    void AccessibilityInfo.isReduceMotionEnabled().then(
+      (enabled) => {
+        if (active) setReduceMotion(enabled);
+      },
+      () => {}
+    );
+    return () => {
+      active = false;
+      subscription?.remove();
+    };
+  }, []);
 
-  // Determina a direção da animação baseada na ordem das telas
-  const getAnimationDirection = (screen: string) => {
-    const screenOrder = ['home', 'news', 'live', 'programs', 'grid'];
-    const currentIndex = screenOrder.indexOf(currentScreen || 'home');
-    const previousIndex = screenOrder.indexOf(previousScreen || 'home');
-    return currentIndex > previousIndex ? 'right' : 'left';
-  };
+  const Screen = screens[currentScreen];
+  const direction = previousScreen
+    ? screenOrder.indexOf(currentScreen) > screenOrder.indexOf(previousScreen)
+      ? 'right'
+      : 'left'
+    : undefined;
 
   return (
     <View style={styles.container}>
       <HeaderMenu />
-      <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContent}>
-        <View style={styles.content}>
-          <AnimatedScreenTransition isActive={isHome} direction={getAnimationDirection('home')}>
-            <Home />
-          </AnimatedScreenTransition>
-          
-          <AnimatedScreenTransition isActive={isNews} direction={getAnimationDirection('news')}>
-            <News />
-          </AnimatedScreenTransition>
-          
-          <AnimatedScreenTransition isActive={isLive} direction={getAnimationDirection('live')}>
-            <Live />
-          </AnimatedScreenTransition>
-          
-          <AnimatedScreenTransition isActive={isPrograms} direction={getAnimationDirection('programs')}>
-            <Programs />
-          </AnimatedScreenTransition>
-          
-          <AnimatedScreenTransition isActive={isGrid} direction={getAnimationDirection('grid')}>
-            <Grid />
-          </AnimatedScreenTransition>
-        </View>
-      </ScrollView>
+      <AnimatedScreenTransition
+        key={currentScreen}
+        direction={reduceMotion ? undefined : direction}>
+        <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContent}>
+          <Screen />
+        </ScrollView>
+      </AnimatedScreenTransition>
       <FooterMenu />
     </View>
   );
@@ -56,19 +68,13 @@ export const ScreenContent = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: Colors.background,
   },
   scrollView: {
     flex: 1,
-    backgroundColor: Colors.gray50,
   },
   scrollViewContent: {
     flexGrow: 1,
-    paddingHorizontal: 0,
     paddingVertical: 8,
   },
-  content: {
-    flex: 1,
-    position: 'relative',
-  },
 });
-

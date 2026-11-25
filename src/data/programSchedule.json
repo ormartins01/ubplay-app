@@ -1,0 +1,456 @@
+{
+  "0": [
+    {
+      "title": "Programação da TV Cultura",
+      "start": "00:00",
+      "end": "11:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "Papo Universitário",
+      "start": "11:00",
+      "end": "11:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2026/08/papo-universitario-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/papo-universitario/",
+      "rerun": true
+    },
+    {
+      "title": "Toca Aí",
+      "start": "11:30",
+      "end": "12:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/10/capa-site-tocaai-1-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/toca-ai/",
+      "rerun": false
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "12:00",
+      "end": "23:59",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    }
+  ],
+  "1": [
+    {
+      "title": "Programação da TV Cultura",
+      "start": "00:00",
+      "end": "12:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "De Butuca",
+      "start": "12:00",
+      "end": "12:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2026/05/debutuca-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/de-butuca/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal do Meio-Dia",
+      "start": "12:15",
+      "end": "13:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-do-meio-dia-1-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-do-meio-dia/",
+      "rerun": false
+    },
+    {
+      "title": "Play no Esporte",
+      "start": "13:00",
+      "end": "13:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/play-no-esporte-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/play-no-esporte/",
+      "rerun": false
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "13:30",
+      "end": "19:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal da Noite",
+      "start": "19:15",
+      "end": "20:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-da-noite-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-da-noite/",
+      "rerun": false
+    },
+    {
+      "title": "Play no Esporte",
+      "start": "20:00",
+      "end": "20:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/play-no-esporte-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/play-no-esporte/",
+      "rerun": true
+    },
+    {
+      "title": "Vista Fina",
+      "start": "20:30",
+      "end": "21:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/capa-site-vista-fina-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/vista-fina/",
+      "rerun": false
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "21:00",
+      "end": "23:59",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    }
+  ],
+  "2": [
+    {
+      "title": "Programação da TV Cultura",
+      "start": "00:00",
+      "end": "12:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "De Butuca",
+      "start": "12:00",
+      "end": "12:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2026/05/debutuca-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/de-butuca/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal do Meio-Dia",
+      "start": "12:15",
+      "end": "13:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-do-meio-dia-1-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-do-meio-dia/",
+      "rerun": false
+    },
+    {
+      "title": "Play no Esporte",
+      "start": "13:00",
+      "end": "13:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/play-no-esporte-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/play-no-esporte/",
+      "rerun": false
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "13:30",
+      "end": "19:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal da Noite",
+      "start": "19:15",
+      "end": "20:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-da-noite-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-da-noite/",
+      "rerun": false
+    },
+    {
+      "title": "Play no Esporte",
+      "start": "20:00",
+      "end": "20:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/play-no-esporte-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/play-no-esporte/",
+      "rerun": true
+    },
+    {
+      "title": "Toda Festa",
+      "start": "20:30",
+      "end": "20:45",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2026/05/toda-festa-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/toda-festa/",
+      "rerun": false
+    },
+    {
+      "title": "De Butuca",
+      "start": "20:45",
+      "end": "21:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2026/05/debutuca-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/de-butuca/",
+      "rerun": true
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "21:00",
+      "end": "23:59",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    }
+  ],
+  "3": [
+    {
+      "title": "Programação da TV Cultura",
+      "start": "00:00",
+      "end": "12:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "De Butuca",
+      "start": "12:00",
+      "end": "12:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2026/05/debutuca-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/de-butuca/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal do Meio-Dia",
+      "start": "12:15",
+      "end": "13:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-do-meio-dia-1-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-do-meio-dia/",
+      "rerun": false
+    },
+    {
+      "title": "Play no Esporte",
+      "start": "13:00",
+      "end": "13:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/play-no-esporte-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/play-no-esporte/",
+      "rerun": false
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "13:30",
+      "end": "19:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal da Noite",
+      "start": "19:15",
+      "end": "20:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-da-noite-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-da-noite/",
+      "rerun": false
+    },
+    {
+      "title": "Play no Esporte",
+      "start": "20:00",
+      "end": "20:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/play-no-esporte-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/play-no-esporte/",
+      "rerun": true
+    },
+    {
+      "title": "Vista Fina",
+      "start": "20:30",
+      "end": "21:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/capa-site-vista-fina-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/vista-fina/",
+      "rerun": false
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "21:00",
+      "end": "23:59",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    }
+  ],
+  "4": [
+    {
+      "title": "Programação da TV Cultura",
+      "start": "00:00",
+      "end": "12:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "De Butuca",
+      "start": "12:00",
+      "end": "12:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2026/05/debutuca-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/de-butuca/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal do Meio-Dia",
+      "start": "12:15",
+      "end": "13:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-do-meio-dia-1-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-do-meio-dia/",
+      "rerun": false
+    },
+    {
+      "title": "Play no Esporte",
+      "start": "13:00",
+      "end": "13:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/play-no-esporte-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/play-no-esporte/",
+      "rerun": false
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "13:30",
+      "end": "19:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal da Noite",
+      "start": "19:15",
+      "end": "20:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-da-noite-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-da-noite/",
+      "rerun": false
+    },
+    {
+      "title": "Play no Esporte",
+      "start": "20:00",
+      "end": "20:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/play-no-esporte-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/play-no-esporte/",
+      "rerun": true
+    },
+    {
+      "title": "Papo Universitário",
+      "start": "20:30",
+      "end": "21:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2026/08/papo-universitario-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/papo-universitario/",
+      "rerun": false
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "21:00",
+      "end": "23:59",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    }
+  ],
+  "5": [
+    {
+      "title": "Programação da TV Cultura",
+      "start": "00:00",
+      "end": "12:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "De Butuca",
+      "start": "12:00",
+      "end": "12:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2026/05/debutuca-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/de-butuca/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal do Meio-Dia",
+      "start": "12:15",
+      "end": "13:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-do-meio-dia-1-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-do-meio-dia/",
+      "rerun": false
+    },
+    {
+      "title": "Play no Esporte",
+      "start": "13:00",
+      "end": "13:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/play-no-esporte-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/play-no-esporte/",
+      "rerun": false
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "13:30",
+      "end": "19:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal da Noite",
+      "start": "19:15",
+      "end": "20:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-da-noite-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-da-noite/",
+      "rerun": false
+    },
+    {
+      "title": "Play no Esporte",
+      "start": "20:00",
+      "end": "20:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/play-no-esporte-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/play-no-esporte/",
+      "rerun": true
+    },
+    {
+      "title": "Vista Fina",
+      "start": "20:30",
+      "end": "21:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/capa-site-vista-fina-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/vista-fina/",
+      "rerun": true
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "21:00",
+      "end": "23:59",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    }
+  ],
+  "6": [
+    {
+      "title": "Programação da TV Cultura",
+      "start": "00:00",
+      "end": "11:30",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    },
+    {
+      "title": "Bem Melhor",
+      "start": "11:30",
+      "end": "12:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/10/capa-site-bemmelhor-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/bem-melhor/",
+      "rerun": false
+    },
+    {
+      "title": "Toda Festa",
+      "start": "12:00",
+      "end": "12:15",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2026/05/toda-festa-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/toda-festa/",
+      "rerun": false
+    },
+    {
+      "title": "Jornal do Meio-Dia",
+      "start": "12:15",
+      "end": "13:00",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/jornal-do-meio-dia-1-768x432.png",
+      "url": "https://www.ubplay.com.br/programa/jornal-do-meio-dia/",
+      "rerun": false
+    },
+    {
+      "title": "Programação da TV Cultura",
+      "start": "13:00",
+      "end": "23:59",
+      "image": "https://www.ubplay.com.br/wp-content/uploads/sites/67/2025/03/programa-tv-cultura-768x512.jpg",
+      "url": "https://www.ubplay.com.br/programa/programacao-da-tv-cultura/",
+      "rerun": false
+    }
+  ]
+}
