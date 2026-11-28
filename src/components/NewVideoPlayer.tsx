@@ -25,7 +25,7 @@ export default function NewVideoPlayer() {
   const [showControls, setShowControls] = useState(true);
   const appStateRef = useRef(AppState.currentState);
   const playerRef = useRef<ReturnType<typeof useVideoPlayer> | null>(null);
-  const hideTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useKeepAwake();
 

@@ -9,19 +9,29 @@
     "experiments": {
       "tsconfigPaths": true
     },
-    "plugins": ["expo-splash-screen"],
+    "plugins": [
+      "expo-splash-screen"
+    ],
     "orientation": "portrait",
     "icon": "./assets/icon-ubplay.png",
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ormartins.ubplayapp"
     },
     "android": {
       "package": "com.ormartins.ubplayapp"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "b07dce8c-e3cd-4b6c-8315-6640c3954ec2"
+      }
     }
   }
 }
