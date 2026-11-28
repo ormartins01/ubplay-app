@@ -1,39 +1,114 @@
-import { Text, View, StyleSheet } from "react-native";
-import { Colors } from '~/constants/colors';
+import { useEvent } from 'expo';
+import { useVideoPlayer, VideoView } from 'expo-video';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
-export const Live = () => {
-    return (
-        <View style={styles.container}>
-            <Text style={styles.title}>Welcome to UbPlay!</Text>
-            <Text style={styles.text}>This is your Live app content.</Text>
-            <Text style={styles.text}>Explore more features in the app!</Text>
-        </View>
-    );
+import { videoSource } from '~/components/NewVideoPlayer';
+import { Colors } from '~/constants/colors';
+import { getLivePrograms, type Program } from '~/lib/programSchedule';
+import { useProgramSchedule } from '~/lib/useProgramSchedule';
+
+const weekdays = [
+  'domingo',
+  'segunda-feira',
+  'terça-feira',
+  'quarta-feira',
+  'quinta-feira',
+  'sexta-feira',
+  'sábado',
+];
+
+function LiveVideo() {
+  const player = useVideoPlayer(videoSource, (instance) => {
+    instance.muted = false;
+    if (Platform.OS !== 'web') instance.play();
+  });
+  const { status } = useEvent(player, 'statusChange', { status: player.status });
+
+  return (
+    <>
+      <VideoView player={player} nativeControls style={styles.video} />
+      {status === 'error' && (
+        <Text accessibilityRole="alert" style={styles.details}>
+          Não foi possível reproduzir a transmissão.
+        </Text>
+      )}
+    </>
+  );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: Colors.white,
-        marginBottom: 48,
-        padding: 24,
-        borderRadius: 8,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.25,
-        shadowRadius: 3.84,
-        elevation: 5,
-    },
-    title: {
-        fontSize: 18,
-        fontWeight: 'bold',
-        color: Colors.ubplayBlue,
-    },
-    text: {
-        fontSize: 16,
-        color: Colors.gray600,
-        marginTop: 8,
-    },
-});
+function ProgramCard({
+  label,
+  program,
+  weekday,
+  onAir = false,
+}: {
+  label: string;
+  program?: Program;
+  weekday?: string;
+  onAir?: boolean;
+}) {
+  return (
+    <View style={[styles.card, onAir && styles.onAirCard]}>
+      <Text accessibilityRole="header" style={[styles.label, onAir && styles.onAirLabel]}>
+        {label}
+      </Text>
+      {program ? (
+        <>
+          <Text style={styles.program}>{program.title}</Text>
+          <Text style={styles.details}>
+            {weekday && `${weekday}, `}
+            {program.start} – {program.end}
+          </Text>
+        </>
+      ) : (
+        <Text style={styles.details}>Horário indisponível na grade.</Text>
+      )}
+    </View>
+  );
+}
 
+export const Live = () => {
+  const { clock, schedule } = useProgramSchedule();
+  const { current, next, nextDay } = getLivePrograms(schedule, clock.day, clock.time);
+
+  return (
+    <View style={styles.container}>
+      <Text accessibilityRole="header" style={styles.title}>
+        Ao vivo
+      </Text>
+      <LiveVideo />
+      <ProgramCard label="No ar agora" program={current} onAir={Boolean(current)} />
+      <ProgramCard
+        label="Próximo programa"
+        program={next}
+        weekday={nextDay !== clock.day ? weekdays[nextDay] : undefined}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    width: '100%',
+    maxWidth: 760,
+    alignSelf: 'center',
+    padding: 16,
+    paddingBottom: 32,
+    gap: 12,
+  },
+  title: { color: Colors.brandBlue, fontSize: 26, fontWeight: 'bold' },
+  video: { width: '100%', aspectRatio: 16 / 9, backgroundColor: Colors.mediaBackground },
+  card: {
+    backgroundColor: Colors.surface,
+    borderColor: Colors.border,
+    borderWidth: 1,
+    padding: 14,
+    borderRadius: 12,
+    gap: 4,
+  },
+  onAirCard: { backgroundColor: Colors.liveSurface, borderColor: Colors.liveBorder },
+  label: { color: Colors.brandBlue, fontSize: 14, fontWeight: 'bold' },
+  onAirLabel: { color: Colors.liveText },
+  program: { color: Colors.text, fontSize: 18, fontWeight: 'bold' },
+  details: { color: Colors.textMuted, fontSize: 14 },
+});

@@ -3,7 +3,6 @@ import { View, Image, StyleSheet, Animated, Dimensions } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { Colors } from '~/constants/colors';
 
-// Mantém a splash screen visível enquanto buscamos recursos
 SplashScreen.preventAutoHideAsync();
 
 interface AnimatedSplashScreenProps {
@@ -17,10 +16,8 @@ export const AnimatedSplashScreen: React.FC<AnimatedSplashScreenProps> = ({ onFi
   const scaleAnim = useRef(new Animated.Value(0.3)).current;
 
   useEffect(() => {
-    // Esconde a splash screen nativa
     SplashScreen.hideAsync();
 
-    // Inicia as animações
     Animated.parallel([
       Animated.timing(fadeAnim, {
         toValue: 1,
@@ -35,7 +32,6 @@ export const AnimatedSplashScreen: React.FC<AnimatedSplashScreenProps> = ({ onFi
       }),
     ]).start();
 
-    // Após 2.5 segundos, inicia a animação de saída
     const timer = setTimeout(() => {
       Animated.parallel([
         Animated.timing(fadeAnim, {
@@ -65,8 +61,7 @@ export const AnimatedSplashScreen: React.FC<AnimatedSplashScreenProps> = ({ onFi
             opacity: fadeAnim,
             transform: [{ scale: scaleAnim }],
           },
-        ]}
-      >
+        ]}>
         <Image
           source={require('../../assets/splash.png')}
           style={styles.image}
@@ -80,7 +75,7 @@ export const AnimatedSplashScreen: React.FC<AnimatedSplashScreenProps> = ({ onFi
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   imageContainer: {
     flex: 1,
